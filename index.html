@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTAL Content Studio — Official TikTok Publishing Portal</title>
+  <meta name="description" content="Cổng quản lý và xuất bản video truyền thông khoa học, pháp luật chính thức của Viện Khoa học Công nghệ và Pháp luật (ISTAL).">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111d35;
+      --surface-2: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --blue: #38bdf8;
+      --navy: #1e3a8a;
+      --tiktok: #fe2c55;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 1.25rem; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      font-size: 0.95rem;
+    }
+    .hero {
+      padding: 2rem 0 1.25rem;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 1.75rem;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      margin: 0.35rem 0 0.6rem;
+      font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      line-height: 1.25;
+    }
+    .hero p { color: #cbd5e1; max-width: 780px; margin: 0 0 1rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    button, .btn {
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-tiktok { background: var(--tiktok); color: #fff; }
+    .btn-tiktok:hover { filter: brightness(1.08); }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid var(--border); }
+    .status-chip {
+      font-size: 0.88rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: #052e16;
+      border: 1px solid #16a34a;
+      color: #86efac;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+    .preview-box {
+      aspect-ratio: 9 / 16;
+      max-height: 440px;
+      width: 100%;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #1e3a8a 0%, #0f172a 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 26px solid transparent;
+      border-bottom: 26px solid transparent;
+      border-left: 44px solid #fbbf24;
+      margin-bottom: 1rem;
+    }
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin: 0 0 0.4rem;
+      font-size: 0.92rem;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+    }
+    .field { margin-bottom: 1.1rem; }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+    .sub-disclosures {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #334155;
+      display: none;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .sub-disclosures.open { display: flex; }
+    .notice {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: #0f172a;
+      border-left: 4px solid var(--gold);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      margin: 0.9rem 0 1.1rem;
+    }
+    .alert {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: #0c4a6e;
+      border: 1px solid #38bdf8;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .alert.show { display: block; }
+    .alert.warn { background: #450a0a; border-color: #ef4444; color: #fecaca; }
+    footer {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="logo-badge">ISTAL</span>
+        <div>
+          <strong>ISTAL Content Studio</strong><br>
+          <small style="color: var(--muted);">Viện Khoa học Công nghệ và Pháp luật</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Publishing Studio</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./callback.html">OAuth Callback</a>
+        <a href="https://khoahocvaphapluat.vn" target="_blank" rel="noopener">khoahocvaphapluat.vn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Official Creator Publishing Portal • Login Kit &amp; Content Posting API v2</div>
+      <h1>Cổng Quản Lý &amp; Xuất Bản Video TikTok Chính Thức — Viện ISTAL</h1>
+      <p>
+        <strong>ISTAL Content Studio</strong> enables authorized creators of
+        <strong>Viện Khoa học Công nghệ và Pháp luật (ISTAL)</strong> (Director:
+        <strong>TS. Kinh tế Chính trị - Luật sư Nguyễn Hoàng Thanh Lam</strong>) to securely authenticate via TikTok
+        OAuth 2.0 (<code>user.info.basic</code>), preview educational science &amp; law videos, manually select privacy
+        and interaction settings, disclose commercial/AI-generated content, and explicitly consent before posting
+        (<code>video.upload</code>, <code>video.publish</code>).
+      </p>
+      <div class="btn-row">
+        <button id="btn-connect" type="button" class="btn-tiktok">Connect TikTok Account (Login Kit)</button>
+        <span id="creator-status" class="status-chip">Creator Account: @vienistal • Scopes: user.info.basic, video.upload, video.publish</span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Direct Post Composer">
+      <aside class="card">
+        <div class="preview-box">
+          <div class="play-triangle" aria-hidden="true"></div>
+          <strong style="color: #fde68a; font-size: 1.05rem;">9:16 Video Preview</strong>
+          <small style="color: #cbd5e1; margin-top: 0.35rem;">ISTAL Science &amp; Law Broadcast</small>
+          <small style="color: #94a3b8; margin-top: 0.25rem;">MP4 • H.264 • 1080×1920 • FILE_UPLOAD</small>
+        </div>
+        <div style="font-size: 0.9rem; color: #cbd5e1;">
+          <div><strong>Creator nickname:</strong> @vienistal</div>
+          <div><strong>Max duration:</strong> 600 seconds</div>
+          <div><strong>Transfer method:</strong> push_by_file (FILE_UPLOAD)</div>
+        </div>
+      </aside>
+
+      <div class="card">
+        <h2 style="margin-top: 0; font-size: 1.25rem;">Post to TikTok — Creator Control Composer</h2>
+
+        <div class="field">
+          <label class="field-label" for="video-caption">Title / Caption &amp; Hashtags (Editable by Creator)</label>
+          <textarea id="video-caption" rows="3" maxlength="2200">Phân tích khoa học, kinh tế chính trị và pháp quyền cùng Viện ISTAL — TS. KTCT - LS. Nguyễn Hoàng Thanh Lam #VienISTAL #PhapLuat #KhoaHoc</textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="privacy-level">Privacy Level (Manual Selection Required — No Default)</label>
+          <select id="privacy-level" required>
+            <option value="">-- Select privacy level --</option>
+            <option value="PUBLIC_TO_EVERYONE">Public to Everyone (PUBLIC_TO_EVERYONE)</option>
+            <option value="MUTUAL_FOLLOW_FRIENDS">Friends (MUTUAL_FOLLOW_FRIENDS)</option>
+            <option value="SELF_ONLY">Only Me / Private (SELF_ONLY)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Interaction Settings (Off by Default — Enabled Manually)</span>
+          <div class="checks">
+            <label><input id="allow-comment" type="checkbox"> Allow Comment</label>
+            <label><input id="allow-duet" type="checkbox"> Allow Duet</label>
+            <label><input id="allow-stitch" type="checkbox"> Allow Stitch</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Content Disclosure &amp; AI Label</span>
+          <div class="checks" style="flex-direction: column; align-items: stretch;">
+            <label><input id="commercial-toggle" type="checkbox"> Commercial Content Disclosure (Promote yourself, a brand, product or service)</label>
+            <div id="commercial-options" class="sub-disclosures">
+              <label><input id="your-brand" type="checkbox"> Your Brand (Promotional content)</label>
+              <label><input id="branded-content" type="checkbox"> Branded Content (Paid partnership)</label>
+            </div>
+            <label><input id="aigc-toggle" type="checkbox"> AI-Generated Content Disclosure (<code>is_aigc: true</code>)</label>
+          </div>
+        </div>
+
+        <p class="notice" id="consent-notice">
+          By clicking <strong>Publish to TikTok</strong>, you confirm that this content complies with TikTok’s
+          <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>
+          and Community Guidelines.
+        </p>
+
+        <div class="btn-row">
+          <button id="btn-draft" type="button" class="btn-secondary">Save Draft to TikTok Inbox (video.upload)</button>
+          <button id="btn-publish" type="button" class="btn-tiktok">Publish to TikTok (video.publish)</button>
+        </div>
+        <div id="action-alert" class="alert" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Viện Khoa học Công nghệ và Pháp luật (ISTAL)</strong> — Giấy chứng nhận KH&amp;CN số A-2797 (641/ĐK-KHCN)<br>
+      Tòa nhà ISTAL, Khu nhà ở Minh Ân, Xã Xuân Thới Sơn, TP. Hồ Chí Minh • Hotline: 0965.498.222<br>
+      <a href="./terms.html">Điều khoản Dịch vụ (Terms of Service)</a> •
+      <a href="./privacy.html">Chính sách Bảo mật (Privacy Policy)</a> •
+      <a href="https://khoahocvaphapluat.vn/nguyen-hoang-thanh-lam" target="_blank" rel="noopener">Hồ sơ Viện trưởng</a>
+    </div>
+  </footer>
+
+  <script>
+    const commercialToggle = document.getElementById("commercial-toggle");
+    const commercialOptions = document.getElementById("commercial-options");
+    const privacySelect = document.getElementById("privacy-level");
+    const brandedBox = document.getElementById("branded-content");
+    const alertBox = document.getElementById("action-alert");
+    const consentNotice = document.getElementById("consent-notice");
+
+    function showAlert(msg, isWarn = false) {
+      alertBox.textContent = msg;
+      alertBox.className = isWarn ? "alert show warn" : "alert show";
+    }
+
+    function updateConsent() {
+      if (brandedBox.checked) {
+        consentNotice.innerHTML = 'By posting, you agree to TikTok’s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.';
+      } else {
+        consentNotice.innerHTML = 'By clicking <strong>Publish to TikTok</strong>, you confirm that this content complies with TikTok’s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a> and Community Guidelines.';
+      }
+    }
+
+    commercialToggle.addEventListener("change", () => {
+      commercialOptions.classList.toggle("open", commercialToggle.checked);
+      if (!commercialToggle.checked) {
+        document.getElementById("your-brand").checked = false;
+        brandedBox.checked = false;
+      }
+      updateConsent();
+    });
+
+    brandedBox.addEventListener("change", () => {
+      if (brandedBox.checked && privacySelect.value === "SELF_ONLY") {
+        privacySelect.value = "";
+        showAlert("Branded content cannot be set to Private (Only Me). Please choose Public or Friends.", true);
+      }
+      updateConsent();
+    });
+
+    document.getElementById("btn-connect").addEventListener("click", () => {
+      showAlert("To authorize @vienistal via TikTok Login Kit OAuth 2.0, open the generated authorization URL from your private ISTAL BOT TIKTOK console. Returned authorization codes are captured safely on callback.html.");
+    });
+
+    document.getElementById("btn-draft").addEventListener("click", () => {
+      showAlert("Draft workflow uses Content Posting API Upload (/v2/post/publish/inbox/video/init/) with FILE_UPLOAD (push_by_file). Creator reviews and finishes publishing inside TikTok Inbox.");
+    });
+
+    document.getElementById("btn-publish").addEventListener("click", () => {
+      if (!privacySelect.value) {
+        showAlert("Please manually select a Privacy Level before publishing (required by TikTok Content Sharing Guidelines).", true);
+        return;
+      }
+      if (brandedBox.checked && privacySelect.value === "SELF_ONLY") {
+        showAlert("Visibility for branded content cannot be private (SELF_ONLY).", true);
+        return;
+      }
+      if (commercialToggle.checked && !brandedBox.checked && !document.getElementById("your-brand").checked) {
+        showAlert("Please indicate whether the commercial disclosure refers to Your Brand or Branded Content.", true);
+        return;
+      }
+      showAlert(`Ready for Direct Post (/v2/post/publish/video/init/) — Privacy: ${privacySelect.value}, Comment: ${document.getElementById("allow-comment").checked}, Duet: ${document.getElementById("allow-duet").checked}, Stitch: ${document.getElementById("allow-stitch").checked}, AIGC: ${document.getElementById("aigc-toggle").checked}.`);
+    });
+  </script>
+</body>
+</html>

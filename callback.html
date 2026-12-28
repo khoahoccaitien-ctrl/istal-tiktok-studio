@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OAuth Callback — ISTAL Content Studio</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; line-height: 1.6; }
+    .wrap { max-width: 720px; margin: 3rem auto; padding: 1.5rem; }
+    .card { background: #111d35; border: 1px solid #334155; border-radius: 16px; padding: 1.75rem; }
+    h1 { margin-top: 0; font-size: 1.55rem; color: #f8fafc; }
+    .code-box {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid #38bdf8;
+      background: #0f172a;
+      color: #7dd3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      word-break: break-all;
+      margin: 0.8rem 0;
+    }
+    button {
+      font: inherit;
+      font-weight: 700;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      border: none;
+      background: #fe2c55;
+      color: #fff;
+      cursor: pointer;
+    }
+    a { color: #38bdf8; }
+    .muted { color: #94a3b8; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TikTok OAuth 2.0 Callback — ISTAL Content Studio</h1>
+      <p id="status-msg" class="muted">Đang kiểm tra mã ủy quyền từ TikTok...</p>
+      <div id="code-section" style="display:none;">
+        <label for="oauth-code"><strong>Mã ủy quyền (Authorization Code) — dùng 1 lần:</strong></label>
+        <input id="oauth-code" class="code-box" type="text" readonly>
+        <button id="copy-btn" type="button">📋 Sao chép mã (Copy)</button>
+        <p class="muted" style="margin-top:0.8rem;">
+          Hãy dán mã này vào trình đổi khóa bảo mật của <strong>BOT TIKTOK</strong> để niêm phong token vào két sắt AES-256-GCM.
+          Mã này chỉ được xử lý cục bộ trên trình duyệt của bạn, không gửi tới máy chủ bên thứ ba.
+        </p>
+      </div>
+      <p style="margin-top:1.5rem;"><a href="./">← Quay lại ISTAL Content Studio</a> • <a href="./privacy.html">Chính sách Bảo mật</a></p>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code") || params.get("auth_code");
+    const err = params.get("error_description") || params.get("error");
+    const statusEl = document.getElementById("status-msg");
+    if (err) {
+      statusEl.textContent = "TikTok trả về lỗi ủy quyền: " + err;
+    } else if (code) {
+      statusEl.textContent = "✅ Đã nhận mã ủy quyền từ TikTok thành công!";
+      document.getElementById("code-section").style.display = "block";
+      const input = document.getElementById("oauth-code");
+      input.value = code;
+      document.getElementById("copy-btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          document.getElementById("copy-btn").textContent = "✅ Đã sao chép!";
+        } catch {
+          input.select();
+          document.execCommand("copy");
+          document.getElementById("copy-btn").textContent = "✅ Đã sao chép!";
+        }
+      });
+    } else {
+      statusEl.textContent = "Sẵn sàng nhận mã ủy quyền OAuth 2.0 (Redirect URI hợp lệ cho TikTok Login Kit & Marketing API).";
+    }
+  </script>
+</body>
+</html>
